@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Test</title>
+    <link rel="stylesheet" href="style.css">
+
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="app">
+
+        <div class="top-bar">
+            <h2>⌨️ Typing Test</h2>
+
+            <select id="level">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+
+            <button onclick="restartTest()">New Test</button>
+        </div>
+
+        <div class="stats">
+            <div>
+                <h3 id="wpm">0</h3>
+                <p>WPM</p>
+            </div>
+            <div>
+                <h3 id="accuracy">100</h3>
+                <p>Accuracy</p>
+            </div>
+            <div>
+                <h3 id="errors">0</h3>
+                <p>Errors</p>
+            </div>
+            <div>
+                <h3 id="timer">60</h3>
+                <p>Timer</p>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="box">
+                <h4>Source Text</h4>
+                <p id="text"></p>
+            </div>
+
+            <div class="box">
+                <h4>Your Input</h4>
+                <textarea id="input" placeholder="Start typing..."></textarea>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <button onclick="goLeaderboard()">View Leaderboard</button>
+        </div>
+
+    </div>
+
+
+    <div id="resultScreen" class="result-screen hidden">
+        <h1 id="finalWPM"></h1>
+        <p id="message"></p>
+
+        <div class="result-actions">
+            <button onclick="restartTest()">🔄 New Test</button>
+            <button onclick="goLeaderboard()">🏆 Leaderboard</button>
+        </div>
+    </div>
+
+    <canvas id="confetti"></canvas>
+
+
+    <div style="text-align:center; margin-top:20px;">
+        <button onclick="submitTest()" class="submit-btn">🚀 Submit Test</button>
+    </div>
+
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>

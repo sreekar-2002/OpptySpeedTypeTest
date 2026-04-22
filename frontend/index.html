@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Test</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="hero">
+
+    <div class="card">
+        <h1>⌨️ Typing Test</h1>
+        <p class="subtitle">Test your speed. Improve your focus.</p>
+
+        <div class="input-group">
+            <input type="text" id="name" placeholder="Your Name">
+            <input type="email" id="email" placeholder="Your Email">
+        </div>
+
+        <button onclick="startTest()">Start Test</button>
+    </div>
+
+</div>
+
+<script>
+function startTest() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+
+    if (!name || !email) {
+        alert("Fill all details");
+        return;
+    }
+
+    localStorage.setItem("user", JSON.stringify({ name, email }));
+    window.location.href = "test.html";
+}
+</script>
+
+</body>
+</html>
